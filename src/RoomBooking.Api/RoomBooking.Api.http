@@ -1,0 +1,40 @@
+@host = http://localhost:5080
+
+### All rooms
+GET {{host}}/api/rooms
+
+### Rooms free in a time range
+GET {{host}}/api/rooms?from=2030-01-15T10:00:00Z&to=2030-01-15T11:00:00Z
+
+### Book 10:00-11:00 (201, or 409 when sent twice)
+POST {{host}}/api/rooms/1/reservations
+Content-Type: application/json
+
+{
+  "start": "2030-01-15T10:00:00Z",
+  "end": "2030-01-15T11:00:00Z",
+  "title": "Sprint planning"
+}
+
+### Overlapping 10:30-11:30 (409)
+POST {{host}}/api/rooms/1/reservations
+Content-Type: application/json
+
+{
+  "start": "2030-01-15T10:30:00Z",
+  "end": "2030-01-15T11:30:00Z",
+  "title": "Overlapping"
+}
+
+### Back-to-back 11:00-12:00 (201)
+POST {{host}}/api/rooms/1/reservations
+Content-Type: application/json
+
+{
+  "start": "2030-01-15T11:00:00Z",
+  "end": "2030-01-15T12:00:00Z",
+  "title": "Retrospective"
+}
+
+### Reservations of a room on one day
+GET {{host}}/api/rooms/1/reservations?from=2030-01-15T00:00:00Z&to=2030-01-16T00:00:00Z
