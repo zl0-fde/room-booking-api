@@ -41,9 +41,12 @@ Timestamps must include an offset (`Z` or `+01:00`). Responses are always in UTC
 
 ## Assumptions
 
-- "Available rooms" could mean every room or the rooms free at a given time, so the endpoint supports both.
-- A range filter returns every reservation that overlaps the range, not only those completely inside it.
-- The task sets no rules on past dates, opening hours or maximum length, so none are enforced.
+- **Available rooms.** The task does not say whether this means every room or only the free ones. `GET /api/rooms`
+  returns every room. With `from` and `to`, it returns only the rooms that have no reservation during that time.
+- **Reservations in a time range.** A reservation is included if any part of it falls within the range. For example,
+  asking for 10:00–12:00 also returns a 09:30–10:30 reservation, because the room is in use until 10:30.
+- **No extra booking rules.** The task does not mention past dates, opening hours or a maximum length, so the API does
+  not restrict them.
 
 ## Design decisions
 
